@@ -15,6 +15,7 @@ import VueClipboard from 'vue-clipboard2'
 
 import '../metrics'
 import '../registerServiceWorker'
+import authApi from '../api/auth'
 
 if (process.env.VUE_APP_BUILD_VERSION) {
   // eslint-disable-next-line
@@ -36,7 +37,20 @@ Vue.use(ColorThemePlugin, {
 
 router.beforeEach((to, from, next) => {
   store.commit('setLoading', true)
-  next()
+  if (to.path === '/auth/login' || to.path === '/auth/signup') {
+    // eslint-disable-next-line no-undef
+    next()
+  } else {
+    const token = localStorage.getItem('token')
+    // 校验token的有效性
+    if (token == null || token === '') {
+      // eslint-disable-next-line no-undef
+      next({ name: 'login' })
+    } else {
+      // eslint-disable-next-line no-undef
+      next()
+    }
+  }
 })
 
 router.afterEach((to, from) => {

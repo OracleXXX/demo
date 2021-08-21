@@ -1,9 +1,9 @@
 <template>
   <div class="auth-layout row align-content--center">
     <div class="flex xs12 pa-3 flex-center">
-      <router-link class="py-5 flex-center" to="/">
-        <va-icon-vuestic />
-      </router-link>
+      <div class="py-5 flex-center title">
+        篱笆帮运营后台
+      </div>
     </div>
 
     <div class="flex xs12 pa-3">
@@ -29,7 +29,6 @@
 </template>
 
 <script>
-import VaIconVuestic from '../../iconset/VaIconVuestic'
 
 const tabs = [
   'login',
@@ -38,7 +37,6 @@ const tabs = [
 
 export default {
   name: 'AuthLayout',
-  components: { VaIconVuestic },
   data () {
     return {
       selectedTabIndex: 0,
@@ -61,7 +59,7 @@ export default {
 <style lang="scss">
 .auth-layout {
   min-height: 100vh;
-  background-image: linear-gradient(to right, #0e4ac4, #002c85);
+  background-image: linear-gradient(to right, #005aa7 0%, #fffde4 100%);
 
   &__card {
     width: 100%;
@@ -72,6 +70,12 @@ export default {
     @include media-breakpoint-down(xs) {
       flex-direction: column;
     }
+  }
+
+  .title {
+    font-size: 36px;
+    font-weight: bold;
+    font-family: "Microsoft YaHei UI Light", monospace;
   }
 }
 </style>

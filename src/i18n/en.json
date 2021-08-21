@@ -10,7 +10,10 @@
     "sign_up": "Sign Up",
     "keep_logged_in": "Keep me logged in",
     "termsOfUse": "Terms of Use.",
-    "reset_password": "Reset password"
+    "reset_password": "Reset password",
+    "loginError": "email or password error, please try again",
+    "registerError": "register error, please try again",
+    "nickname": "Nickname"
   },
   "404": {
     "title": "This page’s gone fishing.",
