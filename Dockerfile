@@ -1,4 +1,4 @@
-FROM node:lts-alpine
+FROM node:6.16-alpine
 
 RUN npm install -g http-server
 WORKDIR /app
