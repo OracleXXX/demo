@@ -5,6 +5,7 @@ COPY . /app
 EXPOSE 8080
 ARG registry=https://registry.npm.taobao.org
 ARG disturl=https://npm.taobao.org/dist
+RUN npm install --registry=https://registry.npm.taobao.org
 RUN npm install && npm run build
 RUN npm prune --production
 RUN /usr/local/bin/node-prune
