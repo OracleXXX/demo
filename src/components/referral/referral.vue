@@ -122,7 +122,7 @@ export default {
         return this.referrals
       }
       return this.referrals.filter(item => {
-        return item.name.toLowerCase().startsWith(this.name.toLowerCase())
+        return item.name.toLowerCase().includes(this.name.toLowerCase())
       })
     },
   },

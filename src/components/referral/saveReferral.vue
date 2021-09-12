@@ -143,7 +143,6 @@ export default {
   },
   created () {
     const params = this.$route.params
-    console.log(params)
     if (params.id != null) {
       this.showId = true
       this.showUid = true
@@ -153,10 +152,10 @@ export default {
       referralApi.getReferral(params.id).then(response => {
         copyObject(response.referral, this.insertData)
         // eslint-disable-next-line no-prototype-builtins
-        if (response.hasOwnProperty('status')) {
-          if (response.status === 0) {
+        if (response.referral.hasOwnProperty('status')) {
+          if (response.referral.status === 0) {
             this.insertData.status = '草稿中'
-          } else if (response.status === 1) {
+          } else if (response.referral.status === 1) {
             this.insertData.status = '已发布'
           } else {
             this.insertData.status = '已下架'
