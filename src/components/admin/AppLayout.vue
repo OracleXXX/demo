@@ -39,7 +39,6 @@
 <script>
 import AppPageLayout from './AppPageLayout'
 import AppNavbar from './app-navbar/AppNavbar'
-import AppTopbar from './app-topbar/AppTopbar'
 import AppSidebar from './app-sidebar/AppSidebar'
 import { originalTheme, corporateTheme } from 'vuestic-ui/src/services/themes'
 import {
@@ -52,7 +51,6 @@ export default {
   components: {
     AppPageLayout,
     AppNavbar,
-    AppTopbar,
     AppSidebar,
   },
   data () {
@@ -65,9 +63,7 @@ export default {
   inject: ['contextConfig'],
   mixins: [ColorThemeActionsMixin, ColorThemeMixin],
   created () {
-    if (this.$route.query && this.$route.query.theme === 'corporate') {
-      this.setTheme('corporate')
-    }
+    this.setTheme('original')
     this.$root.$on('change-theme', this.setTheme)
   },
   beforeDestroy () {
@@ -75,7 +71,7 @@ export default {
   },
   methods: {
     setTheme (themeName) {
-      const theme = themeName === 'corporate' ? corporateTheme : originalTheme
+      const theme = themeName === 'corporate' ? originalTheme : corporateTheme
       this.setColors(theme.colors)
       Object.keys(theme.context).forEach((key) => {
         this.contextConfig[key] = theme.context[key]

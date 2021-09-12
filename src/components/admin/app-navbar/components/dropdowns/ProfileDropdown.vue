@@ -16,14 +16,13 @@
       />
     </span>
     <div class="profile-dropdown__content pl-4 pr-4 pt-2 pb-2">
-      <span
-        v-for="option in options"
-        :key="option.name"
+      <router-link
+        :key="router.name"
+        :to="{name: router.redirectTo}"
         class="profile-dropdown__item pt-1 pb-1 mt-2 mb-2"
-        @click="onsubmit(option.name)"
       >
-        {{ option.name }}
-      </span>
+        注销
+      </router-link>
     </div>
   </va-dropdown>
 </template>
@@ -34,28 +33,11 @@ export default {
   data () {
     return {
       isShown: false,
+      router: {
+        name: 'logout',
+        redirectTo: 'login',
+      },
     }
-  },
-  props: {
-    options: {
-      type: Array,
-      default: () => [
-        {
-          name: 'profile',
-        },
-        {
-          name: 'logout',
-        },
-      ],
-    },
-  },
-  methods: {
-    onsubmit (type) {
-      if (type === 'logout') {
-        localStorage.clear()
-        this.$router.push({ name: 'login' })
-      }
-    },
   },
 }
 </script>

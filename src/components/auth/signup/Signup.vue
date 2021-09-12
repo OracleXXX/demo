@@ -55,7 +55,7 @@ export default {
         return
       }
       authApi.signup({
-        account: this.email,
+        email: this.email,
         password: this.password,
         nickname: this.nickname,
       }).then(() => {

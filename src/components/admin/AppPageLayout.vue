@@ -1,7 +1,7 @@
 <template>
   <div class="app-page-layout">
     <slot></slot>
-    <slot name="content" />
+    <slot name="content"/>
   </div>
 </template>
 
