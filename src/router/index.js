@@ -72,6 +72,93 @@ export default new Router({
             },
           ],
         },
+        {
+          name: 'services',
+          path: 'services',
+          component: EmptyParentComponent,
+          children: [
+            // 篱笆预告
+            {
+              name: 'listLibaPreview',
+              path: 'listLibaPreview',
+              component: () => import('../components/service/libaPreview/listLibaPreview'),
+            },
+            {
+              name: 'saveLibaPreview',
+              path: 'saveLibaPreview',
+              component: () => import('../components/service/libaPreview/saveLibaPreview'),
+            },
+            {
+              name: 'updateLibaPreview',
+              path: 'updateLibaPreview/:id',
+              component: () => import('../components/service/libaPreview/saveLibaPreview'),
+            },
+            // 在线实战项目
+            {
+              name: 'listOnlineAction',
+              path: 'listOnlineAction',
+              component: () => import('../components/service/onlineAction/listOnlineAction'),
+            },
+            {
+              name: 'saveOnlineAction',
+              path: 'saveOnlineAction',
+              component: () => import('../components/service/onlineAction/saveOnlineAction'),
+            },
+            {
+              name: 'updateOnlineAction',
+              path: 'updateOnlineAction/:id',
+              component: () => import('../components/service/onlineAction/saveOnlineAction'),
+            },
+            // 免费公开课
+            {
+              name: 'listFreeOpenCourse',
+              path: 'listFreeOpenCourse',
+              component: () => import('../components/service/freeOpenCourse/listFreeOpenCourse'),
+            },
+            {
+              name: 'saveFreeOpenCourse',
+              path: 'saveFreeOpenCourse',
+              component: () => import('../components/service/freeOpenCourse/saveFreeOpenCourse'),
+            },
+            {
+              name: 'updateFreeOpenCourse',
+              path: 'updateFreeOpenCourse/:id',
+              component: () => import('../components/service/freeOpenCourse/saveFreeOpenCourse'),
+            },
+            // 名企一对一
+            {
+              name: 'listEnterpriseToOne',
+              path: 'listEnterpriseToOne',
+              component: () => import('../components/service/enterpriseToOne/enterpriseToOne'),
+            },
+            {
+              name: 'saveEnterpriseToOne',
+              path: 'saveEnterpriseToOne',
+              component: () => import('../components/service/enterpriseToOne/saveEnterpriseToOne'),
+            },
+            {
+              name: 'updateEnterpriseToOne',
+              path: 'updateEnterpriseToOne/:id',
+              component: () => import('../components/service/enterpriseToOne/saveEnterpriseToOne'),
+            },
+            // 讲座。分享会
+            {
+              name: 'listLecture',
+              path: 'listLecture',
+              component: () => import('../components/service/lecture/listLecture'),
+            },
+            {
+              name: 'saveLecture',
+              path: 'saveLecture',
+              component: () => import('../components/service/lecture/saveLecture'),
+            },
+            {
+              name: 'updateLecture',
+              path: 'updateLecture/:id',
+              component: () => import('../components/service/lecture/saveLecture'),
+            },
+          ],
+        },
       ],
     },
   ],

@@ -12,7 +12,40 @@ export const navigationRoutes = {
       },
     },
     {
-      name: 'referral',
+      name: 'courses',
+      displayName: '课程系统',
+      meta: {
+        iconClass: 'vuestic-iconset vuestic-iconset-components',
+      },
+      children: [
+        /*        {
+          name: 'listService',
+          displayName: '服务列表',
+        }, */
+        {
+          name: 'listLibaPreview',
+          displayName: '篱笆预告',
+        },
+        {
+          name: 'listFreeOpenCourse',
+          displayName: '免费公开课列表',
+        },
+        {
+          name: 'listOnlineAction',
+          displayName: '在线项目实战列表',
+        },
+        {
+          name: 'listEnterpriseToOne',
+          displayName: '名企一对一列表',
+        },
+        {
+          name: 'listLecture',
+          displayName: '分享会/讲座列表',
+        },
+      ],
+    },
+    {
+      name: 'referrals',
       displayName: '内推系统',
       meta: {
         iconClass: 'vuestic-iconset vuestic-iconset-forms',
@@ -25,52 +58,45 @@ export const navigationRoutes = {
       ],
     },
     {
-      name: 'students',
-      displayName: '学员管理',
+      name: 'mentors',
+      displayName: '导师管理',
       meta: {
         iconClass: 'vuestic-iconset vuestic-iconset-files',
       },
       children: [
         {
-          name: 'listStudent',
-          displayName: '学员故事',
+          name: 'listMentor',
+          displayName: '导师列表',
         },
         {
-          name: 'studentOffer',
-          displayName: '学员offer',
-        },
-        {
-          name: 'listOfferManage',
-          displayName: 'offer管理',
+          name: 'listAuditingMentor',
+          displayName: '导师审核列表',
         },
       ],
     },
     {
-      name: 'services',
-      displayName: '服务管理',
+      name: 'Auditings',
+      displayName: '审核管理',
       meta: {
-        iconClass: 'vuestic-iconset vuestic-iconset-components',
+        iconClass: 'vuestic-iconset vuestic-iconset-files',
       },
       children: [
         {
-          name: 'listService',
-          displayName: '服务列表',
+          name: 'listConsulting',
+          displayName: '审核中导师咨询列表',
         },
         {
-          name: 'onlineAction',
-          displayName: '在线项目实战',
+          name: 'listAuditingOnlineAction',
+          displayName: '审核中在线实战列表',
         },
         {
-          name: 'enterpriseToOne',
-          displayName: '名企一对一',
-        },
-        {
-          name: 'enterprisePracticeResource',
-          displayName: '企业实习资源',
+          name: 'listAuditingFreeOpenCourse',
+          displayName: '审核中免费公开课',
         },
       ],
     },
-    {
+
+    /*    {
       name: 'news',
       displayName: '篱笆资讯',
       meta: {
@@ -99,7 +125,7 @@ export const navigationRoutes = {
           displayName: '学员反馈',
         },
       ],
-    },
+    }, */
 
   ],
 }

@@ -3,7 +3,7 @@
     <div class="flex xs10 offset--xs1">
       <va-card :title="title">
         <div class="row">
-          <div class='flex md12 sm6 xs12'>
+          <div class='flex md4 sm6 xs12'>
             <va-input
               v-model='insertData.id'
               v-show="showId"
@@ -11,7 +11,7 @@
               disabled
             />
           </div>
-          <div class='flex md12 sm6 xs12'>
+          <div class='flex md4 sm6 xs12'>
             <va-input
               v-model='insertData.uid'
               v-show="showUid"
@@ -19,7 +19,7 @@
               disabled
             />
           </div>
-          <div class='flex md12 sm6 xs12'>
+          <div class='flex md4 sm6 xs12'>
             <va-input
               v-model='insertData.views'
               v-show="showViews"
@@ -28,7 +28,7 @@
             />
           </div>
 
-          <div class="flex md12 sm6 xs12">
+          <div class="flex md4 sm6 xs12">
             <va-input
               v-model="insertData.name"
               label="内推公司"
@@ -36,6 +36,21 @@
               :messages="message"
               :error="!!error.nameErrors.length"
               :error-messages="error.nameErrors"
+            />
+          </div>
+          <div class="flex md4 sm6 xs12">
+            <va-select
+              label="篱笆合作企业"
+              v-model="insertData.isOfficial"
+              :options="isOfficialOptions"
+            />
+          </div>
+          <div class="flex md4 sm6 xs12">
+            <va-select
+              label="内推标签"
+              v-model="insertData.referralTagIds"
+              multiple
+              :options="computedTags"
             />
           </div>
           <div class='flex md12 sm6 xs12' v-show="insertData.imgUrl.length!==0">
@@ -74,7 +89,6 @@
             <vue-trix
               v-model="insertData.description"
               placeholder="工作描述"
-              @trix-attachment-add="handleAttachmentChanges"
             ></vue-trix>
           </div>
           <div class="flex md4 sm6 xs12">
@@ -111,6 +125,7 @@ import 'vue-trix'
 import uploadApi from '../../api/upload'
 import referralApi from '../../api/referral'
 import { copyObject } from '@/utils/common'
+import referralTagApi from '@/api/referralTag'
 
 export default {
   data () {
@@ -127,17 +142,24 @@ export default {
         description: '',
         status: null,
         sortNum: null,
+        isOfficial: null,
+        referralTagIds: [],
       },
       message: ['Required field'],
+      referralTags: [],
       error: {
         nameErrors: [],
         descriptionErrors: [],
+        positionErrors: [],
+        locationErrors: [],
+        sortNumErrors: [],
       },
       showId: false,
       showUid: false,
       showViews: false,
       title: '新增内推',
       statusOptions: ['草稿中', '已发布', '已下架'],
+      isOfficialOptions: ['是', '否'],
       submitButtonStatus: true,
     }
   },
@@ -161,6 +183,20 @@ export default {
             this.insertData.status = '已下架'
           }
         }
+        // eslint-disable-next-line no-prototype-builtins
+        if (!response.referral.hasOwnProperty('isOfficial') || response.referral.isOfficial === false) {
+          this.insertData.isOfficial = '否'
+        } else {
+          this.insertData.isOfficial = '是'
+        }
+        // eslint-disable-next-line no-prototype-builtins
+        if (response.hasOwnProperty('referralTags') && response.referralTags.length !== 0) {
+          const that = this
+          that.insertData.referralTagIds = []
+          response.referralTags.forEach(x => {
+            that.insertData.referralTagIds.push(x.name)
+          })
+        }
       }).catch(error => {
         this.showToast(error.msg, {
           duration: 1000,
@@ -170,14 +206,37 @@ export default {
         })
       })
     }
+    this.listReferralTag()
   },
   computed: {
+    computedTags () {
+      return this.referralTags.map(x => {
+        return x.name
+      })
+    },
     formReady () {
       return !this.error.nameErrors.length &&
-          !this.error.descriptionErrors.length
+          !this.error.descriptionErrors.length &&
+          !this.error.locationErrors.length &&
+          !this.error.positionErrors.length &&
+          !this.error.sortNumErrors.length
+    },
+    flipTags () {
+      const flipTags = {}
+      this.referralTags.forEach(x => {
+        flipTags[x.name] = x.id
+      })
+      return flipTags
     },
   },
   methods: {
+    listReferralTag () {
+      referralTagApi.listReferralTag().then(response => {
+        this.referralTags = response.referralTags
+      }).catch(error => {
+        console.log(error)
+      })
+    },
     clickSubmit () {
       this.checkField()
       if (!this.formReady) {
@@ -202,18 +261,19 @@ export default {
         location: this.insertData.location,
         description: this.insertData.description,
         sortNum: this.insertData.sortNum !== null ? this.insertData.sortNum : 1,
+        referralTagIds: this.insertData.referralTagIds.map(tagName => {
+          return this.flipTags[tagName]
+        }),
       }
-      if (this.insertData.status === null) {
+      data.isOfficial = !(this.insertData.isOfficial === null || this.insertData.isOfficial === '否')
+      if (this.insertData.status === null || this.insertData.status === '草稿中') {
         data.status = 0
+      } else if (this.insertData.status === '已发布') {
+        data.status = 1
       } else {
-        if (this.insertData.status === '草稿中') {
-          data.status = 0
-        } else if (this.insertData.status === '已发布') {
-          data.status = 1
-        } else {
-          data.status = 2
-        }
+        data.status = 2
       }
+
       if (this.insertData.id != null) {
         data.id = this.insertData.id
         referralApi.updateReferral(data.id, data).then(response => {
@@ -245,17 +305,9 @@ export default {
     checkField () {
       this.error.nameErrors = this.insertData.name ? [] : ['name is required']
       this.error.descriptionErrors = this.insertData.description ? [] : ['description is required']
-    },
-    handleAttachmentChanges (event) {
-      const file = event.attachment.file
-      const formData = new FormData()
-      formData.append('type', 'image')
-      formData.append('file', file)
-      uploadApi.uploadImage(formData).then(response => {
-        event.attachment.setAttributes({ url: response.url })
-      }).catch(error => {
-        console.log(error)
-      })
+      this.error.locationErrors = this.insertData.location ? [] : ['location is required']
+      this.error.positionErrors = this.insertData.position ? [] : ['position is required']
+      this.error.sortNumErrors = this.insertData.sortNum ? [] : ['sortNum is required']
     },
     uploadImage () {
       if (this.insertData.imgUrlArr.length === 0) return
