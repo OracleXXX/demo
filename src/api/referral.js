@@ -10,11 +10,11 @@ export const referralApi = {
   saveReferral (data) {
     return request.post('/admin/referrals', data)
   },
-  deleteReferral (id) {
-    return request.delete('/admin/referrals/' + id)
-  },
   updateReferral (id, data) {
     return request.put('/admin/referrals/' + id, data)
+  },
+  deleteReferral (id) {
+    return request.delete('/admin/referrals/' + id)
   },
 }
 export default referralApi

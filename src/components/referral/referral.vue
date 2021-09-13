@@ -10,18 +10,14 @@
                 <va-button
                   class="mb-2"
                   color="info"
-                  small
+                  v-on:click="handleTagIdChange(null)"
+                >全部标签</va-button>
+                <va-button
+                  class="mb-2"
+                  color="info"
                   :key="val.id" v-for="val in referralTags"
                   v-on:click="handleTagIdChange(val.id)"
                 >{{ val.name }}</va-button>
-              </div>
-              <div class="flex xs12">
-                <va-button
-                  class="mb-12"
-                  color="danger"
-                  small
-                  v-on:click="handleTagIdChange(null)"
-                >清除筛选</va-button>
               </div>
             </div>
           </div>
@@ -96,6 +92,7 @@
               v-model="props.rowData.sortNum"
               type="number"
               :min="1"
+              v-bind:style="{marginTop: '1rem', width: '50%'}"
             >
               <va-button slot="append" icon="ion-md-checkmark ion" color="info" small @click="updateSortNum(props.rowData)">
               </va-button>
@@ -155,6 +152,11 @@ export default {
           width: '60px',
         },
         {
+          name: '__slot:sort',
+          title: '排序',
+          width: '15%',
+        },
+        {
           name: '__slot:status',
           title: '发布状态',
           width: '20%',
@@ -164,17 +166,12 @@ export default {
           title: '内推公司',
           width: '15%',
         },
-        {
-          name: '__slot:sort',
-          title: '排序',
-          width: '15%',
-        },
+
         {
           name: 'views',
           title: '访问量',
           width: '10%',
         },
-
         {
           name: '__slot:isOfficial',
           title: '篱笆合作企业',
@@ -254,7 +251,7 @@ export default {
     },
     computeStatus: function (status) {
       const data = {
-        color: 'primary',
+        color: 'secondary',
         text: '已发布',
       }
       if (status === 0) {
