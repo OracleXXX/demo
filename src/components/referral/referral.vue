@@ -125,6 +125,7 @@
 import debounce from 'lodash/debounce'
 import referralApi from '../../api/referral'
 import referralTagApi from '../../api/referralTag'
+import { copyObject } from '@/utils/common'
 export default {
   data () {
     return {
@@ -149,6 +150,7 @@ export default {
       return [
         {
           name: '__slot:imgUrl',
+          title: '内推公司logo',
           width: '60px',
         },
         {
@@ -239,11 +241,24 @@ export default {
       this.name = name
     }, 400),
     updateSortNum: function (params) {
-      referralApi.updateReferral(params.id, params).then(response => {
-        if (response.success === true) {
-          this.listReferral(1, this.status)
-          console.log(typeof params.sortNum)
-        }
+      const data = {
+        name: '',
+        imgUrl: '',
+        position: '',
+        location: '',
+        views: null,
+        description: '',
+        status: null,
+        isOfficial: null,
+      }
+      referralApi.getReferral(params.id).then(response => {
+        copyObject(response.referral, data)
+        data.sortNum = params.sortNum
+        referralApi.updateReferral(params.id, data).then(response => {
+          if (response.success === true) {
+            this.listReferral(1, this.status)
+          }
+        })
       }).catch(error => alert(error))
     },
     computedColor: function (status) {

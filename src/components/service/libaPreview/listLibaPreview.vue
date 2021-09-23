@@ -95,6 +95,7 @@
 
 import debounce from 'lodash/debounce'
 import libaPreviewApi from '../../../api/libaPreview'
+import { copyObject } from '@/utils/common'
 export default {
   data () {
     return {
@@ -117,6 +118,7 @@ export default {
       return [
         {
           name: '__slot:imgUrl',
+          title: '篱笆预告图片',
           width: '60px',
         },
         {
@@ -194,11 +196,24 @@ export default {
       this.name = name
     }, 400),
     updateSortNum: function (params) {
-      libaPreviewApi.updateLibaPreview(params.id, params).then(response => {
-        if (response.success === true) {
-          this.listLibaPreview(1, this.status)
-          console.log(typeof params.sortNum)
-        }
+      const data = {
+        name: '',
+        category: '',
+        releaseTime: '',
+        imgUrl: '',
+        imgUrlArr: [],
+        status: null,
+        sortNum: null,
+      }
+      libaPreviewApi.getLibaPreview(params.id).then(response => {
+        copyObject(response.libaPreview, data)
+        data.sortNum = params.sortNum
+        libaPreviewApi.updateLibaPreview(params.id, data).then(response => {
+          if (response.success === true) {
+            this.listLibaPreview(1, this.status)
+            console.log(typeof params.sortNum)
+          }
+        })
       }).catch(error => alert(error))
     },
     computedColor: function (status) {

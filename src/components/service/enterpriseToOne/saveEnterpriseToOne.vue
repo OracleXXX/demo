@@ -68,6 +68,9 @@
               v-model="insertData.releaseTime"
               label="发布时间"
               removable
+              :messages="message"
+              :error="!!error.releaseTimeErrors.length"
+              :error-messages="error.releaseTimeErrors"
             />
           </div>
           <div class="flex md12 sm6 xs12">
@@ -148,8 +151,6 @@ export default {
         imgUrlArr: [],
         releaseTime: '',
         willRewards: [],
-        position: '',
-        location: '',
         views: null,
         description: '',
         status: null,
@@ -161,8 +162,8 @@ export default {
       courseTags: [],
       error: {
         nameErrors: [],
-        descriptionErrors: [],
         sortNumErrors: [],
+        releaseTimeErrors: [],
       },
       showId: false,
       showUid: false,
@@ -230,8 +231,8 @@ export default {
     },
     formReady () {
       return !this.error.nameErrors.length &&
-          !this.error.descriptionErrors.length &&
-          !this.error.sortNumErrors.length
+          !this.error.sortNumErrors.length &&
+          !this.error.releaseTimeErrors.length
     },
     flipTags () {
       const flipTags = {}
@@ -281,7 +282,7 @@ export default {
         releaseTime: this.insertData.releaseTime,
         description: this.insertData.description,
         sortNum: this.insertData.sortNum !== null ? this.insertData.sortNum : 1,
-        willReward: this.insertData.willRewards.map(x => {
+        willRewards: this.insertData.willRewards.map(x => {
           delete x.id
           return x.reward
         }),
@@ -327,8 +328,8 @@ export default {
     },
     checkField () {
       this.error.nameErrors = this.insertData.name ? [] : ['name is required']
-      this.error.descriptionErrors = this.insertData.description ? [] : ['description is required']
       this.error.sortNumErrors = this.insertData.sortNum ? [] : ['sortNum is required']
+      this.error.releaseTimeErrors = this.insertData.releaseTime ? [] : ['releaseTime is required']
     },
     uploadImage () {
       if (this.insertData.imgUrlArr.length === 0) return

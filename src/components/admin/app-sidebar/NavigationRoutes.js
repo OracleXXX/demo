@@ -39,8 +39,16 @@ export const navigationRoutes = {
           displayName: '名企一对一列表',
         },
         {
+          name: 'listJobCounseling',
+          displayName: '求职辅导',
+        },
+        {
           name: 'listLecture',
           displayName: '分享会/讲座列表',
+        },
+        {
+          name: 'listCourseTag',
+          displayName: '课程标签',
         },
       ],
     },
@@ -54,6 +62,10 @@ export const navigationRoutes = {
         {
           name: 'listReferral',
           displayName: '内推列表',
+        },
+        {
+          name: 'listReferralTag',
+          displayName: '内推标签列表',
         },
       ],
     },
@@ -69,8 +81,16 @@ export const navigationRoutes = {
           displayName: '导师列表',
         },
         {
-          name: 'listAuditingMentor',
-          displayName: '导师审核列表',
+          name: 'listMentorInfo',
+          displayName: '导师申请表',
+        },
+        {
+          name: 'listMentorExpertField',
+          displayName: '导师擅长领域标签',
+        },
+        {
+          name: 'listMentorIndustry',
+          displayName: '导师所处行业',
         },
       ],
     },
@@ -90,8 +110,25 @@ export const navigationRoutes = {
           displayName: '审核中在线实战列表',
         },
         {
-          name: 'listAuditingFreeOpenCourse',
-          displayName: '审核中免费公开课',
+          name: 'listAuditingEnterpriseToOne',
+          displayName: '审核中名企一对一',
+        },
+        {
+          name: 'listAuditingJobCounseling',
+          displayName: '审核中求职辅导',
+        },
+      ],
+    },
+    {
+      name: 'Users',
+      displayName: '用户管理',
+      meta: {
+        iconClass: 'vuestic-iconset vuestic-iconset-files',
+      },
+      children: [
+        {
+          name: 'listUser',
+          displayName: '用户列表',
         },
       ],
     },

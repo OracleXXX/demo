@@ -56,6 +56,11 @@ export default new Router({
           component: EmptyParentComponent,
           children: [
             {
+              name: 'listReferral',
+              path: 'listReferral',
+              component: () => import('../components/referral/referral'),
+            },
+            {
               name: 'saveReferral',
               path: 'saveReferral',
               component: () => import('../components/referral/saveReferral'),
@@ -66,9 +71,19 @@ export default new Router({
               component: () => import('../components/referral/saveReferral'),
             },
             {
-              name: 'listReferral',
-              path: 'listReferral',
-              component: () => import('../components/referral/referral'),
+              name: 'listReferralTag',
+              path: 'listReferralTag',
+              component: () => import('../components/referral/referralTag'),
+            },
+            {
+              name: 'saveReferralTag',
+              path: 'saveReferralTag',
+              component: () => import('../components/referral/saveReferralTag'),
+            },
+            {
+              name: 'updateReferralTag',
+              path: 'updateReferralTag/:id',
+              component: () => import('../components/referral/saveReferralTag'),
             },
           ],
         },
@@ -129,7 +144,7 @@ export default new Router({
             {
               name: 'listEnterpriseToOne',
               path: 'listEnterpriseToOne',
-              component: () => import('../components/service/enterpriseToOne/enterpriseToOne'),
+              component: () => import('../components/service/enterpriseToOne/listEnterpriseToOne'),
             },
             {
               name: 'saveEnterpriseToOne',
@@ -140,6 +155,22 @@ export default new Router({
               name: 'updateEnterpriseToOne',
               path: 'updateEnterpriseToOne/:id',
               component: () => import('../components/service/enterpriseToOne/saveEnterpriseToOne'),
+            },
+            // 求职辅导
+            {
+              name: 'listJobCounseling',
+              path: 'listJobCounseling',
+              component: () => import('../components/service/jobCounseling/listJobCounseling'),
+            },
+            {
+              name: 'saveJobCounseling',
+              path: 'saveJobCounseling',
+              component: () => import('../components/service/jobCounseling/saveJobCounseling'),
+            },
+            {
+              name: 'updateJobCounseling',
+              path: 'updateJobCounseling/:id',
+              component: () => import('../components/service/jobCounseling/saveJobCounseling'),
             },
             // 讲座。分享会
             {
@@ -156,6 +187,102 @@ export default new Router({
               name: 'updateLecture',
               path: 'updateLecture/:id',
               component: () => import('../components/service/lecture/saveLecture'),
+            },
+            // 课程标签
+            {
+              name: 'listCourseTag',
+              path: 'listCourseTag',
+              component: () => import('../components/service/courseTag/listCourseTag'),
+            },
+            {
+              name: 'saveCourseTag',
+              path: 'saveCourseTag',
+              component: () => import('../components/service/courseTag/saveCourseTag'),
+            },
+            {
+              name: 'updateCourseTag',
+              path: 'updateCourseTag/:id',
+              component: () => import('../components/service/courseTag/saveCourseTag'),
+            },
+
+          ],
+        },
+        {
+          name: 'mentors',
+          path: 'mentors',
+          component: EmptyParentComponent,
+          children: [
+            {
+              name: 'listMentor',
+              path: 'listMentor',
+              component: () => import('../components/mentor/listMentor'),
+            },
+            {
+              name: 'saveMentor',
+              path: 'saveMentor',
+              component: () => import('../components/mentor/saveMentor'),
+            },
+            {
+              name: 'updateMentor',
+              path: 'updateMentor',
+              component: () => import('../components/mentor/saveMentor'),
+            },
+            {
+              name: 'listMentorInfo',
+              path: 'listMentorInfo',
+              component: () => import('../components/mentor/listMentorInfo'),
+            },
+            {
+              name: 'getMentorInfo',
+              path: 'getMentorInfo/:uid',
+              component: () => import('../components/mentor/getMentorInfo'),
+            },
+            {
+              name: 'listMentorExpertField',
+              path: 'listMentorExpertField',
+              component: () => import('../components/mentor/listMentorExpertField'),
+            },
+            {
+              name: 'saveMentorExpertField',
+              path: 'saveMentorExpertField',
+              component: () => import('../components/mentor/saveMentorExpertField'),
+            },
+            {
+              name: 'updateMentorExpertField',
+              path: 'updateMentorExpertField/:id',
+              component: () => import('../components/mentor/saveMentorExpertField'),
+            },
+            {
+              name: 'listMentorIndustry',
+              path: 'listMentorIndustry',
+              component: () => import('../components/mentor/listMentorIndustry'),
+            },
+            {
+              name: 'saveMentorIndustry',
+              path: 'saveMentorIndustry',
+              component: () => import('../components/mentor/saveMentorIndustry'),
+            },
+            {
+              name: 'updateMentorIndustry',
+              path: 'updateMentorIndustry/:id',
+              component: () => import('../components/mentor/saveMentorIndustry'),
+            },
+          ],
+        },
+        {
+          name: 'users',
+          path: 'users',
+          component: EmptyParentComponent,
+          children: [
+            {
+              name: 'listUser',
+              path: 'listUser',
+              component: () => import('../components/user/listUser'),
+            },
+            {
+              name: 'updateUser',
+              path: 'updateUser/:uid',
+              component: () => import('../components/user/saveUser'),
             },
           ],
         },

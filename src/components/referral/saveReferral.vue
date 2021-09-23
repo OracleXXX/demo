@@ -149,7 +149,6 @@ export default {
       referralTags: [],
       error: {
         nameErrors: [],
-        descriptionErrors: [],
         positionErrors: [],
         locationErrors: [],
         sortNumErrors: [],
@@ -216,7 +215,6 @@ export default {
     },
     formReady () {
       return !this.error.nameErrors.length &&
-          !this.error.descriptionErrors.length &&
           !this.error.locationErrors.length &&
           !this.error.positionErrors.length &&
           !this.error.sortNumErrors.length
@@ -304,7 +302,6 @@ export default {
     },
     checkField () {
       this.error.nameErrors = this.insertData.name ? [] : ['name is required']
-      this.error.descriptionErrors = this.insertData.description ? [] : ['description is required']
       this.error.locationErrors = this.insertData.location ? [] : ['location is required']
       this.error.positionErrors = this.insertData.position ? [] : ['position is required']
       this.error.sortNumErrors = this.insertData.sortNum ? [] : ['sortNum is required']

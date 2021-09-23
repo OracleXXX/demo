@@ -1,6 +1,6 @@
 <template>
   <div class="row">
-    <!--  名企一对一标签  -->
+    <!--  求职辅导标签  -->
     <div class="flex xs12">
       <va-card title="服务标签">
         <div class="row">
@@ -24,9 +24,9 @@
         </div>
       </va-card>
     </div>
-    <!--  名企一对一列表  -->
+    <!--  求职辅导列表  -->
     <div class="flex xs12">
-      <va-card title="名企一对一">
+      <va-card title="求职辅导">
         <div class="row align--center mb-1">
           <div class="flex xs12 sm6">
             <va-input
@@ -60,7 +60,7 @@
           </div>
           <div class="flex xs12 sm6">
             <div class="d-flex justify--end">
-              <va-button color="info" small :to="{ name: 'saveEnterpriseToOne' }">新增名企一对一</va-button>
+              <va-button color="info" small :to="{ name: 'saveJobCounseling' }">新增求职辅导</va-button>
             </div>
           </div>
         </div>
@@ -69,7 +69,7 @@
           :data="filteredData"
           :loading="loading"
           :totalPages="totalPages"
-          @page-selected="listEnterpriseToOne"
+          @page-selected="listJobCounseling"
           api-mode
         >
           <template slot="imgUrl" slot-scope="props">
@@ -95,7 +95,7 @@
           </template>
           <template slot="actions" slot-scope="props">
             <va-button flat small color="gray" icon="fa fa-pencil"
-              :to='{path:`updateEnterpriseToOne/${props.rowData.id}`}'/>
+              :to='{path:`updateJobCounseling/${props.rowData.id}`}'/>
             <va-button flat small color="gray" icon="fa fa-trash"
               @click="deleteModal = true;deleteId=props.rowData.id"/>
           </template>
@@ -103,7 +103,7 @@
 
         <va-modal
           v-model="deleteModal"
-          title="删除名企一对一"
+          title="删除求职辅导"
           okText="提交"
           position="center"
           message="请再次确认是否要删除？"
@@ -118,14 +118,15 @@
 <script>
 
 import debounce from 'lodash/debounce'
-import enterpriseToOneApi from '../../../api/enterpriseToOne'
+import jobCounselingApi from '../../../api/jobCounseling'
 import courseTagApi from '../../../api/courseTag'
+import { copyObject } from '@/utils/common'
 export default {
   data () {
     return {
       message: ['Required field'],
       // serviceId: 3,
-      enterpriseToOnes: [],
+      jobCounselings: [],
       name: '',
       loading: true,
       pageSize: 10,
@@ -143,7 +144,7 @@ export default {
       return [
         {
           name: '__slot:imgUrl',
-          title: '企业logo',
+          title: '求职辅导图片',
           width: '60px',
         },
         {
@@ -180,19 +181,19 @@ export default {
     },
     filteredData () {
       if (!this.name || this.name.length < 1) {
-        return this.enterpriseToOnes
+        return this.jobCounselings
       }
-      return this.enterpriseToOnes.filter(item => {
+      return this.jobCounselings.filter(item => {
         return item.name.toLowerCase().includes(this.name.toLowerCase())
       })
     },
   },
   created () {
     this.listCourseTag()
-    this.listEnterpriseToOne()
+    this.listJobCounseling()
   },
   methods: {
-    listEnterpriseToOne (pageNumber = 1) {
+    listJobCounseling (pageNumber = 1) {
       this.loading = true
       const params = {
         pageSize: this.pageSize,
@@ -200,8 +201,8 @@ export default {
         status: this.status,
         tagId: this.tagId,
       }
-      enterpriseToOneApi.listEnterpriseToOne(params).then(response => {
-        this.enterpriseToOnes = response.enterpriseToOnes
+      jobCounselingApi.listJobCounseling(params).then(response => {
+        this.jobCounselings = response.jobCounselings
         this.totalPages = response.pages.totalPage
         this.loading = false
       }).catch(error => alert(error))
@@ -215,17 +216,17 @@ export default {
     },
     handleStatusChange (status) {
       this.status = status
-      this.listEnterpriseToOne()
+      this.listJobCounseling()
     },
     handleTagIdChange (tagId) {
       this.tagId = tagId
-      this.listEnterpriseToOne()
+      this.listJobCounseling()
     },
     confirmDelete () {
       if (this.deleteId === null) return
-      enterpriseToOneApi.deleteEnterpriseToOne(this.deleteId).then(response => {
+      jobCounselingApi.deleteJobCounseling(this.deleteId).then(response => {
         if (response.success === true) {
-          this.listEnterpriseToOne(1, this.status)
+          this.listJobCounseling(1, this.status)
         }
       }).catch(error => alert(error))
     },
@@ -233,11 +234,23 @@ export default {
       this.name = name
     }, 400),
     updateSortNum: function (params) {
-      enterpriseToOneApi.updateEnterpriseToOne(params.id, params).then(response => {
-        if (response.success === true) {
-          this.listEnterpriseToOne(1, this.status)
-          console.log(typeof params.sortNum)
-        }
+      const data = {
+        name: '',
+        imgUrl: '',
+        releaseTime: '',
+        views: null,
+        description: '',
+        status: null,
+      }
+      jobCounselingApi.getJobCounseling(params.id).then(response => {
+        copyObject(response.jobCounseling, data)
+        data.sortNum = params.sortNum
+        jobCounselingApi.updateJobCounseling(params.id, data).then(response => {
+          if (response.success === true) {
+            this.listJobCounseling(1, this.status)
+            console.log(typeof params.sortNum)
+          }
+        })
       }).catch(error => alert(error))
     },
     computedColor: function (status) {

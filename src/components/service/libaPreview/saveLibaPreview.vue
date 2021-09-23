@@ -61,6 +61,9 @@
               v-model="insertData.releaseTime"
               label="发布时间"
               removable
+              :messages="message"
+              :error="!!error.releaseTimeErrors.length"
+              :error-messages="error.releaseTimeErrors"
             />
           </div>
           <div class="flex md4 sm6 xs12">
@@ -78,6 +81,7 @@
               removable
               type="number"
               :min="1"
+              :messages="message"
             />
           </div>
         </div>
