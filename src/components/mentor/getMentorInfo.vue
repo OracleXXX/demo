@@ -108,8 +108,6 @@ import mentorInfoApi from '../../api/mentorInfo'
 import { copyObject } from '@/utils/common'
 import mentorExpertFieldApi from '@/api/mentorExpertField'
 import mentorIndustryApi from '@/api/mentorIndustry'
-import userApi from '@/api/user'
-
 export default {
   data () {
     return {
@@ -135,7 +133,6 @@ export default {
   },
   created () {
     this.getMentorInfo()
-    this.getMentorBasicInfo()
     this.listMentorExpertField()
     this.listMentorIndustry()
   },
@@ -211,13 +208,6 @@ export default {
         this.mentorIndustries = response.mentorIndustries
       }).catch(error => {
         console.log(error)
-      })
-    },
-    getMentorBasicInfo () {
-      const params = this.$route.params
-      if (params.uid == null) { return }
-      userApi.getUser(params.uid).then(response => {
-
       })
     },
     confirmUpgradeToMentor () {
