@@ -57,6 +57,33 @@
               :error-messages="error.projectDurationErrors"
             />
           </div>
+          <div class="flex md6 sm6 xs12">
+            <va-input
+              v-model="insertData.learnedSkills"
+              label="你将学习的技能"
+              removable
+              placeholder="请输入以逗号分割的技能"
+              :messages="message"
+              :error="!!error.leanedSkillsErrors.length"
+              :error-messages="error.leanedSkillsErrors"
+            />
+          </div>
+          <div class="flex md6 sm6 xs12">
+            <va-select
+              label="服务标签"
+              v-model="insertData.courseTagNames"
+              multiple
+              :options="computedTags"
+            />
+          </div>
+          <div class="flex md12 sm6 xs12">
+            <va-select
+              label="导师"
+              v-model="insertData.mentorUids"
+              multiple
+              :options="computedMentors"
+            />
+          </div>
           <div class='flex md4 sm6 xs12' v-show="insertData.imgUrl.length!==0">
             <va-card
               overlay
@@ -73,25 +100,6 @@
                 @input="uploadOnlineActionImage"
               />
             </va-card>
-          </div>
-          <div class="flex md6 sm6 xs12">
-            <va-select
-              label="服务标签"
-              v-model="insertData.courseTagNames"
-              multiple
-              :options="computedTags"
-            />
-          </div>
-          <div class="flex md6 sm6 xs12">
-            <va-input
-              v-model="insertData.learnedSkills"
-              label="你将学习的技能"
-              removable
-              placeholder="请输入以逗号分割的技能"
-              :messages="message"
-              :error="!!error.leanedSkillsErrors.length"
-              :error-messages="error.leanedSkillsErrors"
-            />
           </div>
           <div class="flex md12 sm6 xs12">
             <va-tree-category isOpen label="你将收获">
@@ -244,6 +252,7 @@ import courseTagApi from '../../../api/courseTag'
 import onlineActionApi from '../../../api/onlineAction'
 import uploadApi from '../../../api/upload'
 import { copyObject } from '@/utils/common'
+import mentorApi from '@/api/mentor'
 
 export default {
   data () {
@@ -262,16 +271,16 @@ export default {
         shortDescription: '',
         outline: '',
         courses: [],
-        // teachers: [],
         courseTagNames: [],
         sortNum: null,
         releaseTime: '',
         status: null,
         views: null,
+        mentorUids: [],
       },
       message: ['Required field '],
       courseTags: [],
-      // teachers: [],
+      mentors: [],
       error: {
         nameErrors: [],
         intendedForErrors: [],
@@ -295,16 +304,6 @@ export default {
     }
   },
   computed: {
-    computedTags () {
-      return this.courseTags.map(x => {
-        return x.name
-      })
-    },
-    /*    computedTeachers () {
-      return this.teachers.map(x => {
-        return x.name
-      })
-    }, */
     formReady () {
       return !this.error.nameErrors.length &&
           !this.error.intendedForErrors.length &&
@@ -315,6 +314,11 @@ export default {
           !this.error.sortNumErrors.length &&
           !this.error.releaseTimeError.length
     },
+    computedTags () {
+      return this.courseTags.map(x => {
+        return x.name
+      })
+    },
     flipTags () {
       const flipTags = {}
       this.courseTags.forEach(x => {
@@ -322,13 +326,18 @@ export default {
       })
       return flipTags
     },
-    /*    flipTeachers () {
-      const flipTeachers = {}
-      this.teachers.forEach(x => {
-        flipTeachers[x.name] = x.id
+    computedMentors () {
+      return this.mentors.map(x => {
+        return x.nickName + x.uid
       })
-      return flipTeachers
-    }, */
+    },
+    flipMentors () {
+      const flipMentors = {}
+      this.mentors.forEach(x => {
+        flipMentors[x.nickName + x.uid] = x.uid
+      })
+      return flipMentors
+    },
   },
   created () {
     const params = this.$route.params
@@ -343,19 +352,20 @@ export default {
         if (response.onlineAction.hasOwnProperty('learnedSkills') && response.onlineAction.learnedSkills.length !== 0) {
           this.insertData.learnedSkills = response.onlineAction.learnedSkills.join(',')
         }
-        /*        if (response.hasOwnProperty('teachers') && response.teachers.length !== 0) {
-          const that = this
-          that.insertData.teachers = []
-          response.teachers.forEach(function (x) {
-            that.insertData.teachers.push(x.name)
-          })
-        } */
         // eslint-disable-next-line no-prototype-builtins
         if (response.hasOwnProperty('courseTags') && response.courseTags.length !== 0) {
           const that = this
           that.insertData.courseTagNames = []
           response.courseTags.forEach(x => {
             that.insertData.courseTagNames.push(x.name)
+          })
+        }
+        // eslint-disable-next-line no-prototype-builtins
+        if (response.hasOwnProperty('mentors') && response.mentors.length !== 0) {
+          const that = this
+          that.insertData.mentorUids = []
+          response.mentors.forEach(x => {
+            that.insertData.mentorUids.push(x.nickName + x.uid)
           })
         }
         // eslint-disable-next-line no-prototype-builtins
@@ -392,7 +402,7 @@ export default {
       })
     }
     this.listCourseTag()
-    // this.listTeacher()
+    this.listMentor()
   },
   methods: {
     listCourseTag () {
@@ -402,15 +412,17 @@ export default {
         console.log(error)
       })
     },
-    /*    listTeacher (pageNumber = 1) {
+    listMentor () {
       const params = {
-        pageSize: 100,
-        pageNumber: pageNumber,
+        pageNumber: 1,
+        pageSize: 1000,
       }
-      teacherApi.listTeacher(params).then(response => {
-        this.teachers = response.teachers
+      mentorApi.listMentor(params).then(response => {
+        this.mentors = response.mentors
+      }).catch(error => {
+        console.log(error)
       })
-    }, */
+    },
     addReward () {
       this.insertData.willRewards.push({
         id: Math.floor(Math.random() * 100000),
@@ -464,9 +476,9 @@ export default {
         courseTagIds: this.insertData.courseTagNames.map(courseTag => {
           return this.flipTags[courseTag]
         }),
-        /*        teacherIds: this.insertData.teachers.map(teacher => {
-          return this.flipTeachers[teacher]
-        }), */
+        mentorUids: this.insertData.mentorUids.map(nickNameWithUid => {
+          return this.flipMentors[nickNameWithUid]
+        }),
         willRewards: this.insertData.willRewards.map(x => {
           delete x.id
           return x.reward

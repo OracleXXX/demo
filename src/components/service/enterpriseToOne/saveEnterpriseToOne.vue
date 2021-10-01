@@ -28,7 +28,7 @@
             />
           </div>
 
-          <div class="flex md4 sm6 xs12">
+          <div class="flex md6 sm6 xs12">
             <va-input
               v-model="insertData.name"
               label="名企一对一公司"
@@ -38,12 +38,20 @@
               :error-messages="error.nameErrors"
             />
           </div>
-          <div class="flex md4 sm6 xs12">
+          <div class="flex md6 sm6 xs12">
             <va-select
               label="名企一对一标签"
               v-model="insertData.courseTagIds"
               multiple
               :options="computedTags"
+            />
+          </div>
+          <div class="flex md12 sm6 xs12">
+            <va-select
+              label="导师"
+              v-model="insertData.mentorUids"
+              multiple
+              :options="computedMentors"
             />
           </div>
           <div class='flex md12 sm6 xs12' v-show="insertData.imgUrl.length!==0">
@@ -62,16 +70,6 @@
                 @input="uploadImage"
               />
             </va-card>
-          </div>
-          <div class="flex md6 sm6 xs12">
-            <va-input
-              v-model="insertData.releaseTime"
-              label="发布时间"
-              removable
-              :messages="message"
-              :error="!!error.releaseTimeErrors.length"
-              :error-messages="error.releaseTimeErrors"
-            />
           </div>
           <div class="flex md12 sm6 xs12">
             <va-tree-category isOpen label="你将收获">
@@ -97,12 +95,21 @@
               </va-tree-node>
             </va-tree-category>
           </div>
-
           <div class="flex md12 sm6 xs12">
             <vue-trix
               v-model="insertData.description"
               placeholder="项目描述"
             ></vue-trix>
+          </div>
+          <div class="flex md4 sm6 xs12">
+            <va-input
+              v-model="insertData.releaseTime"
+              label="发布时间"
+              removable
+              :messages="message"
+              :error="!!error.releaseTimeErrors.length"
+              :error-messages="error.releaseTimeErrors"
+            />
           </div>
           <div class="flex md4 sm6 xs12">
             <va-select
@@ -139,6 +146,7 @@ import uploadApi from '../../../api/upload'
 import enterpriseToOneApi from '../../../api/enterpriseToOne'
 import { copyObject } from '@/utils/common'
 import courseTagApi from '@/api/courseTag'
+import mentorApi from '@/api/mentor'
 
 export default {
   data () {
@@ -157,9 +165,11 @@ export default {
         sortNum: null,
         isOfficial: null,
         courseTagIds: [],
+        mentorUids: [],
       },
       message: ['Required field'],
       courseTags: [],
+      mentors: [],
       error: {
         nameErrors: [],
         sortNumErrors: [],
@@ -212,6 +222,14 @@ export default {
             })
           })
         }
+        // eslint-disable-next-line no-prototype-builtins
+        if (response.hasOwnProperty('mentors') && response.mentors.length !== 0) {
+          const that = this
+          that.insertData.mentorUids = []
+          response.mentors.forEach(x => {
+            that.insertData.mentorUids.push(x.nickName + x.uid)
+          })
+        }
       }).catch(error => {
         this.showToast(error.msg, {
           duration: 1000,
@@ -222,6 +240,7 @@ export default {
       })
     }
     this.listCourseTag()
+    this.listMentor()
   },
   computed: {
     computedTags () {
@@ -241,8 +260,31 @@ export default {
       })
       return flipTags
     },
+    computedMentors () {
+      return this.mentors.map(x => {
+        return x.nickName + x.uid
+      })
+    },
+    flipMentors () {
+      const flipMentors = {}
+      this.mentors.forEach(x => {
+        flipMentors[x.nickName + x.uid] = x.uid
+      })
+      return flipMentors
+    },
   },
   methods: {
+    listMentor () {
+      const params = {
+        pageNumber: 1,
+        pageSize: 1000,
+      }
+      mentorApi.listMentor(params).then(response => {
+        this.mentors = response.mentors
+      }).catch(error => {
+        console.log(error)
+      })
+    },
     listCourseTag () {
       courseTagApi.listCourseTag().then(response => {
         this.courseTags = response.courseTags
@@ -288,6 +330,9 @@ export default {
         }),
         courseTagIds: this.insertData.courseTagIds.map(tagName => {
           return this.flipTags[tagName]
+        }),
+        mentorUids: this.insertData.mentorUids.map(nickNameWithUid => {
+          return this.flipMentors[nickNameWithUid]
         }),
       }
       if (this.insertData.status === null || this.insertData.status === '草稿中') {

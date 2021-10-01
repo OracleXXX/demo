@@ -70,6 +70,19 @@ export const navigationRoutes = {
       ],
     },
     {
+      name: 'consultings',
+      displayName: '导师咨询系统',
+      meta: {
+        iconClass: 'vuestic-iconset vuestic-iconset-files',
+      },
+      children: [
+        {
+          name: 'listConsulting',
+          displayName: '导师咨询列表',
+        },
+      ],
+    },
+    {
       name: 'mentors',
       displayName: '导师管理',
       meta: {
@@ -81,7 +94,7 @@ export const navigationRoutes = {
           displayName: '导师列表',
         },
         {
-          name: 'listMentorInfo',
+          name: 'listMentorApplication',
           displayName: '导师申请表',
         },
         {

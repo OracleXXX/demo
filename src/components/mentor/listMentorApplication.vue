@@ -35,7 +35,6 @@
 
 import debounce from 'lodash/debounce'
 import mentorInfoApi from '../../api/mentorInfo'
-import mentorExpertFieldApi from '@/api/mentorExpertField'
 export default {
   data () {
     return {
@@ -89,7 +88,6 @@ export default {
   },
   created () {
     this.listMentorInfo()
-    // this.listMentorExpertField()
   },
   methods: {
     listMentorInfo (pageNumber = 1) {
@@ -104,17 +102,6 @@ export default {
         this.totalPages = response.pages.totalPage
         this.loading = false
       }).catch(error => alert(error))
-    },
-    listMentorExpertField () {
-      mentorExpertFieldApi.listMentorExpertField().then(response => {
-        this.mentorExpertFields = response.mentorExpertFields
-      }).catch(error => {
-        console.log(error)
-      })
-    },
-    handleMentorExpertFieldIdChange (id) {
-      this.ExpertFieldId = id
-      this.listMentorInfo()
     },
 
     search: debounce(function (nickName) {

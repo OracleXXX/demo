@@ -56,6 +56,14 @@
               :options="computedTags"
             />
           </div>
+          <div class="flex md12 sm6 xs12">
+            <va-select
+              label="导师"
+              v-model="insertData.mentorUids"
+              multiple
+              :options="computedMentors"
+            />
+          </div>
           <div class='flex md12 sm6 xs12' v-show="insertData.imgUrl.length!==0">
             <va-card
               overlay
@@ -114,6 +122,7 @@ import uploadApi from '../../../api/upload'
 import jobCounselingApi from '../../../api/jobCounseling'
 import { copyObject } from '@/utils/common'
 import courseTagApi from '@/api/courseTag'
+import mentorApi from '@/api/mentor'
 
 export default {
   data () {
@@ -130,9 +139,11 @@ export default {
         status: null,
         sortNum: null,
         courseTagIds: [],
+        mentorUids: [],
       },
       message: ['Required field'],
       courseTags: [],
+      mentors: [],
       error: {
         nameErrors: [],
         sortNumErrors: [],
@@ -174,6 +185,14 @@ export default {
             that.insertData.courseTagIds.push(x.name)
           })
         }
+        // eslint-disable-next-line no-prototype-builtins
+        if (response.hasOwnProperty('mentors') && response.mentors.length !== 0) {
+          const that = this
+          that.insertData.mentorUids = []
+          response.mentors.forEach(x => {
+            that.insertData.mentorUids.push(x.nickName + x.uid)
+          })
+        }
       }).catch(error => {
         this.showToast(error.msg, {
           duration: 1000,
@@ -184,17 +203,18 @@ export default {
       })
     }
     this.listCourseTag()
+    this.listMentor()
   },
   computed: {
-    computedTags () {
-      return this.courseTags.map(x => {
-        return x.name
-      })
-    },
     formReady () {
       return !this.error.nameErrors.length &&
           !this.error.sortNumErrors.length &&
           !this.error.releaseTimeErrors.length
+    },
+    computedTags () {
+      return this.courseTags.map(x => {
+        return x.name
+      })
     },
     flipTags () {
       const flipTags = {}
@@ -203,8 +223,31 @@ export default {
       })
       return flipTags
     },
+    computedMentors () {
+      return this.mentors.map(x => {
+        return x.nickName + x.uid
+      })
+    },
+    flipMentors () {
+      const flipMentors = {}
+      this.mentors.forEach(x => {
+        flipMentors[x.nickName + x.uid] = x.uid
+      })
+      return flipMentors
+    },
   },
   methods: {
+    listMentor () {
+      const params = {
+        pageNumber: 1,
+        pageSize: 1000,
+      }
+      mentorApi.listMentor(params).then(response => {
+        this.mentors = response.mentors
+      }).catch(error => {
+        console.log(error)
+      })
+    },
     listCourseTag () {
       courseTagApi.listCourseTag().then(response => {
         this.courseTags = response.courseTags
@@ -240,6 +283,9 @@ export default {
         sortNum: this.insertData.sortNum !== null ? this.insertData.sortNum : 1,
         courseTagIds: this.insertData.courseTagIds.map(tagName => {
           return this.flipTags[tagName]
+        }),
+        mentorUids: this.insertData.mentorUids.map(nickNameWithUid => {
+          return this.flipMentors[nickNameWithUid]
         }),
       }
       if (this.insertData.status === null || this.insertData.status === '草稿中') {

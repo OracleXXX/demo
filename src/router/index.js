@@ -208,6 +208,23 @@ export default new Router({
           ],
         },
         {
+          name: 'consultings',
+          path: 'consultings',
+          component: EmptyParentComponent,
+          children: [
+            {
+              name: 'listConsulting',
+              path: 'listConsulting',
+              component: () => import('../components/service/consulting/listConsulting'),
+            },
+            {
+              name: 'updateConsulting',
+              path: 'updateConsulting',
+              component: () => import('../components/service/consulting/saveConsulting'),
+            },
+          ],
+        },
+        {
           name: 'mentors',
           path: 'mentors',
           component: EmptyParentComponent,
@@ -220,22 +237,27 @@ export default new Router({
             {
               name: 'saveMentor',
               path: 'saveMentor',
-              component: () => import('../components/mentor/saveMentor'),
+              component: () => import('../components/mentor/getMentor'),
             },
             {
-              name: 'updateMentor',
-              path: 'updateMentor',
-              component: () => import('../components/mentor/saveMentor'),
+              name: 'getMentor',
+              path: 'getMentor/:uid',
+              component: () => import('../components/mentor/getMentor'),
             },
             {
-              name: 'listMentorInfo',
-              path: 'listMentorInfo',
-              component: () => import('../components/mentor/listMentorInfo'),
+              name: 'listOfferedCourse',
+              path: 'listOfferedCourse/:uid',
+              component: () => import('../components/mentor/listOfferedCourse'),
             },
             {
-              name: 'getMentorInfo',
+              name: 'listMentorApplication',
+              path: 'listMentorApplication',
+              component: () => import('../components/mentor/listMentorApplication'),
+            },
+            {
+              name: 'getMentorApplication',
               path: 'getMentorInfo/:uid',
-              component: () => import('../components/mentor/getMentorInfo'),
+              component: () => import('../components/mentor/getMentorApplication'),
             },
             {
               name: 'listMentorExpertField',
@@ -285,6 +307,11 @@ export default new Router({
               component: () => import('../components/user/saveUser'),
             },
           ],
+        },
+        {
+          name: 'Auditings',
+          path: 'auditiins',
+
         },
       ],
     },

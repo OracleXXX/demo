@@ -73,7 +73,7 @@
         </div>
         <div class="row justify--center">
           <div class="flex md2 ">
-            <va-button class="ma-0 row " color="success" slot="trigger" @click="clickSubmit" :disabled="!submitButtonStatus">
+            <va-button class="ma-0 row " color="success" slot="trigger" @click="saveModal=true" :disabled="!submitButtonStatus">
               保存
             </va-button>
           </div>
@@ -83,7 +83,7 @@
             </va-button>
           </div>
           <div class="flex md2">
-            <va-button class="ma-0" color="danger" slot="trigger" @click="$router.push({ name: 'listMentorInfo' })" :disabled="!submitButtonStatus">
+            <va-button class="ma-0" color="danger" slot="trigger" @click="$router.push({ name: 'listMentorApplication' })" :disabled="!submitButtonStatus">
               返回
             </va-button>
           </div>
@@ -95,6 +95,14 @@
           position="center"
           message="请再次确认是否要升级？"
           @ok="confirmUpgradeToMentor"
+        />
+        <va-modal
+          v-model="saveModal"
+          title="确定保存"
+          okText="提交"
+          position="center"
+          message="请再次确认是否要保存？"
+          @ok="confirmSubmit"
         />
       </va-card>
     </div>
@@ -123,6 +131,7 @@ export default {
         mentorIndustryIds: [],
       },
       upgradeModal: false,
+      saveModal: false,
       status: null,
       message: ['可以更改'],
       title: '新增用户',
@@ -213,7 +222,10 @@ export default {
     confirmUpgradeToMentor () {
       this.status = 1
       this.clickSubmit()
-      this.$router.push({ name: 'listMentorInfo' })
+      this.$router.push({ name: 'listMentorApplication' })
+    },
+    confirmSubmit () {
+      this.clickSubmit()
     },
     resetStatus () {
       this.status = null

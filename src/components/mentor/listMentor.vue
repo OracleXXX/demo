@@ -2,7 +2,7 @@
   <div class="row">
     <!--  擅长领域标签  -->
     <div class="flex xs12">
-      <va-card title="擅长领域标签">
+      <va-card title="所处行业标签">
         <div class="row">
           <div class="flex xs12">
             <div class="row">
@@ -10,13 +10,13 @@
                 <va-button
                   class="mb-2"
                   color="info"
-                  v-on:click="handleMentorExpertFieldIdChange(null)"
+                  v-on:click="handleMentorIndustryIdChange(null)"
                 >全部标签</va-button>
                 <va-button
                   class="mb-2"
                   color="info"
-                  :key="val.id" v-for="val in mentorExpertFields"
-                  v-on:click="handleMentorExpertFieldIdChange(val.id)"
+                  :key="val.id" v-for="val in mentorIndustries"
+                  v-on:click="handleMentorIndustryIdChange(val.id)"
                 >{{ val.name }}</va-button>
               </div>
             </div>
@@ -60,7 +60,7 @@
           </template>
           <template slot="actions" slot-scope="props">
             <va-button flat small color="gray" icon="fa fa-pencil"
-              :to='{path:`updateMentor/${props.rowData.uid}`}'/>
+              :to='{path:`getMentor/${props.rowData.uid}`}'/>
           </template>
         </va-data-table>
 
@@ -73,7 +73,7 @@
 
 import debounce from 'lodash/debounce'
 import mentorApi from '../../api/mentor'
-import mentorExpertFieldApi from '@/api/mentorExpertField'
+import mentorIndustryApi from '@/api/mentorIndustry'
 export default {
   data () {
     return {
@@ -84,8 +84,8 @@ export default {
       loading: true,
       pageSize: 10,
       totalPages: 1,
-      mentorExpertFields: [],
-      ExpertFieldId: null,
+      mentorIndustries: [],
+      industryId: null,
     }
   },
   computed: {
@@ -131,7 +131,7 @@ export default {
   },
   created () {
     this.listMentor()
-    this.listMentorExpertField()
+    this.listMentorIndustry()
   },
   methods: {
     listMentor (pageNumber = 1) {
@@ -140,7 +140,7 @@ export default {
         pageSize: this.pageSize,
         pageNumber: pageNumber,
         name: this.nickName,
-        ExpertFieldId: this.ExpertFieldId,
+        industryId: this.industryId,
       }
       mentorApi.listMentor(params).then(response => {
         this.mentors = response.mentors
@@ -148,15 +148,15 @@ export default {
         this.loading = false
       }).catch(error => alert(error))
     },
-    listMentorExpertField () {
-      mentorExpertFieldApi.listMentorExpertField().then(response => {
-        this.mentorExpertFields = response.mentorExpertFields
+    listMentorIndustry () {
+      mentorIndustryApi.listMentorIndustry().then(response => {
+        this.mentorIndustries = response.mentorIndustries
       }).catch(error => {
         console.log(error)
       })
     },
-    handleMentorExpertFieldIdChange (id) {
-      this.ExpertFieldId = id
+    handleMentorIndustryIdChange (id) {
+      this.industryId = id
       this.listMentor()
     },
 
