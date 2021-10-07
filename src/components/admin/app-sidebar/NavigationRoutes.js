@@ -15,7 +15,7 @@ export const navigationRoutes = {
       name: 'courses',
       displayName: '课程系统',
       meta: {
-        iconClass: 'vuestic-iconset vuestic-iconset-components',
+        iconClass: 'vuestic-iconset vuestic-iconset-tables',
       },
       children: [
         /*        {
@@ -56,7 +56,7 @@ export const navigationRoutes = {
       name: 'referrals',
       displayName: '内推系统',
       meta: {
-        iconClass: 'vuestic-iconset vuestic-iconset-forms',
+        iconClass: 'maki maki-commerical-building va-icon maki maki-commerical-building',
       },
       children: [
         {
@@ -86,7 +86,7 @@ export const navigationRoutes = {
       name: 'mentors',
       displayName: '导师管理',
       meta: {
-        iconClass: 'vuestic-iconset vuestic-iconset-files',
+        iconClass: 'vuestic-iconset vuestic-iconset-user',
       },
       children: [
         {
@@ -111,7 +111,7 @@ export const navigationRoutes = {
       name: 'Auditings',
       displayName: '审核管理',
       meta: {
-        iconClass: 'vuestic-iconset vuestic-iconset-files',
+        iconClass: 'vuestic-iconset vuestic-iconset-forms',
       },
       children: [
         {
@@ -133,10 +133,23 @@ export const navigationRoutes = {
       ],
     },
     {
+      name: 'Comments',
+      displayName: '评论管理',
+      meta: {
+        iconClass: 'vuestic-iconset vuestic-iconset-comments',
+      },
+      children: [
+        {
+          name: 'listComment',
+          displayName: '评论列表',
+        },
+      ],
+    },
+    {
       name: 'Users',
       displayName: '用户管理',
       meta: {
-        iconClass: 'vuestic-iconset vuestic-iconset-files',
+        iconClass: 'entypo entypo-users va-icon entypo entypo-users',
       },
       children: [
         {

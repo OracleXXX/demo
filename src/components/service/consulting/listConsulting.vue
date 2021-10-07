@@ -16,6 +16,13 @@
             </va-input>
           </div>
         </div>
+        <div class="row align-center mb-1">
+          <div class="flex xs12 sm12">
+            <div class="d-flex justify--end">
+              <va-button color="info" small :to="{ name: 'saveConsulting' }">新增导师咨询</va-button>
+            </div>
+          </div>
+        </div>
         <va-data-table
           :fields="fields"
           :data="filteredData"
@@ -56,9 +63,9 @@
           </template>
           <template slot="actions" slot-scope="props">
             <va-button flat small color="gray" icon="fa fa-pencil"
-              :to='{path:`updateConsulting/${props.rowData.id}`}'/>
+              :to='{path:`updateConsulting/${props.rowData.uid}`}'/>
             <va-button flat small color="gray" icon="fa fa-trash"
-              @click="deleteModal = true;deleteId=props.rowData.id"/>
+              @click="deleteModal = true; deleteUid=props.rowData.uid"/>
           </template>
         </va-data-table>
 
@@ -79,7 +86,6 @@
 <script>
 
 import debounce from 'lodash/debounce'
-import { copyObject } from '@/utils/common'
 import consultingApi from '@/api/consulting'
 export default {
   data () {
@@ -92,7 +98,7 @@ export default {
       pageSize: 10,
       totalPages: 1,
       deleteModal: false,
-      deleteId: null,
+      deleteUid: null,
       mentorUid: null,
       mentorOptions: [],
     }
@@ -112,13 +118,13 @@ export default {
         },
         {
           name: 'topic',
-          title: '咨询标题',
+          title: '咨询话题',
           width: '15%',
         },
         {
           name: 'description',
-          title: '咨询详情',
-          width: '30%',
+          title: '话题详情',
+          width: '20%',
         },
         {
           name: 'duration',
@@ -131,9 +137,9 @@ export default {
           width: '5%',
         },
         {
-          name: 'views',
-          title: '报名数',
-          width: '5%',
+          name: 'createdAt',
+          title: '创建时间',
+          width: '15%',
         },
         {
           name: '__slot:actions',
@@ -161,6 +167,8 @@ export default {
       const params = {
         pageSize: this.pageSize,
         pageNumber: pageNumber,
+        status: 1,
+        mentorUid: this.$route.params.mentorUid,
       }
       consultingApi.listConsulting(params).then(response => {
         this.consultings = response.consultings
@@ -169,8 +177,8 @@ export default {
       }).catch(error => alert(error))
     },
     confirmDelete () {
-      if (this.deleteId === null) return
-      consultingApi.deleteConsulting(this.deleteId).then(response => {
+      if (this.deleteUid === null) return
+      consultingApi.deleteConsulting(this.deleteUid).then(response => {
         if (response.success === true) {
           this.listConsulting()
         }
@@ -181,22 +189,12 @@ export default {
     }, 400),
     updateSortNum: function (params) {
       const data = {
-        topic: '',
-        duration: '',
-        description: '',
-        price: [],
-        views: null,
-        status: null,
-        mentorUid: '',
+        sortNum: params.sortNum,
       }
-      consultingApi.getConsulting(params.uid).then(response => {
-        copyObject(response.consulting, data)
-        data.sortNum = params.sortNum
-        consultingApi.updateConsulting(params.uid, data).then(response => {
-          if (response.success === true) {
-            this.listConsulting()
-          }
-        })
+      consultingApi.updateConsulting(params.uid, data).then(response => {
+        if (response.success === true) {
+          this.listConsulting()
+        }
       }).catch(error => alert(error))
     },
   },

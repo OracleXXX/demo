@@ -14,7 +14,7 @@
           <div class="flex md6 sm6 xs12">
             <va-input
               v-model="insertData.name"
-              label="课程标签公司"
+              label="课程标签名字"
               removable
               :messages="message"
               :error="!!error.nameErrors.length"
@@ -84,7 +84,7 @@ export default {
         })
       })
     }
-    this.listCourseTagTag()
+    // this.listCourseTag()
   },
   computed: {
     formReady () {

@@ -113,9 +113,9 @@ export default {
           width: '15%',
         },
         {
-          name: 'sortNum',
-          title: '排序',
-          width: '10%',
+          name: 'createdAt',
+          title: '创建时间',
+          width: '15%',
         },
         {
           name: '__slot:actions',

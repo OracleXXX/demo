@@ -13,8 +13,8 @@ export const consultingApi = {
   updateConsulting (uid, data) {
     return request.put('/admin/consultings/' + uid, data)
   },
-  deleteConsulting (id) {
-    return request.delete('/admin/consultings/' + id)
+  deleteConsulting (uid) {
+    return request.delete('/admin/consultings/' + uid)
   },
 
 }

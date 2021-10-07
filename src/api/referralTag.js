@@ -2,10 +2,10 @@ import request from './adminRequest'
 
 export const referralApi = {
   listReferralTag () {
-    return request.get('/referralTags')
+    return request.get('/admin/referralTags')
   },
   getReferralTag (id) {
-    return request.get('/referralTags/' + id)
+    return request.get('/admin/referralTags/' + id)
   },
   saveReferralTag (data) {
     return request.post('/admin/referralTags', data)

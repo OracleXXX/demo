@@ -60,22 +60,22 @@ export default {
         {
           name: 'nickName',
           title: '用户名字',
-          width: '20%',
+          width: '15%',
         },
         {
           name: 'userUid',
           title: '用户uid',
-          width: '20%',
+          width: '15%',
         },
         {
-          name: 'socialMediaLink',
-          title: '社交账号主页',
-          width: '15%',
+          name: 'organization',
+          title: '公司/学校',
+          width: '20%',
         },
         {
           name: 'position',
           title: '职位',
-          width: '15%',
+          width: '20%',
         },
         {
           name: '__slot:actions',

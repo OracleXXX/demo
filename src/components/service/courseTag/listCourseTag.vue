@@ -2,13 +2,13 @@
   <div class="row">
     <!--  课程内推标签列表  -->
     <div class="flex xs12">
-      <va-card title="课程内推标签">
+      <va-card title="课程标签">
         <div class="row align--center mb-1">
         </div>
         <div class="row align-center mb-1">
           <div class="flex xs12 sm12">
             <div class="d-flex justify--end">
-              <va-button color="info" small :to="{ name: 'saveCourseTag' }">新增课程内推标签</va-button>
+              <va-button color="info" small :to="{ name: 'saveCourseTag' }">新增课程标签</va-button>
             </div>
           </div>
         </div>
@@ -42,7 +42,7 @@
 
         <va-modal
           v-model="deleteModal"
-          title="删除课程内推标签"
+          title="删除课程标签"
           okText="提交"
           position="center"
           message="请再次确认是否要删除？"

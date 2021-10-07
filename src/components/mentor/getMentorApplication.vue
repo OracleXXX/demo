@@ -26,7 +26,7 @@
           </div>
           <div class="flex md4 sm6 xs12">
             <va-input
-              v-model="insertData.resumeUrl"
+              v-model="insertData.mentorResumeUrl"
               label="简历地址"
               disabled
             />
@@ -124,7 +124,7 @@ export default {
         userUid: '',
         nickName: '',
         avatar: '',
-        resumeUrl: '',
+        mentorResumeUrl: '',
         position: '',
         socialMediaLink: '',
         mentorExpertFieldIds: [],
@@ -235,7 +235,7 @@ export default {
 
       this.changeButtonStatus(false)
       const data = {
-        resumeUrl: this.insertData.resumeUrl,
+        mentorResumeUrl: this.insertData.mentorResumeUrl,
         socialMediaLink: this.insertData.socialMediaLink,
         position: this.insertData.position,
         mentorExpertFieldIds: this.insertData.mentorExpertFieldIds.map(name => {

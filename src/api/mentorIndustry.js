@@ -2,10 +2,10 @@ import request from './adminRequest'
 
 export const mentorIndustryApi = {
   listMentorIndustry () {
-    return request.get('/mentorIndustries')
+    return request.get('/admin/mentorIndustries')
   },
   getMentorIndustry (id) {
-    return request.get('/mentorIndustries/' + id)
+    return request.get('/admin/mentorIndustries/' + id)
   },
   saveMentorIndustry (data) {
     return request.post('/admin/mentorIndustries', data)

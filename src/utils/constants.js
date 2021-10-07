@@ -1,0 +1,7 @@
+export const SERVICE_STATUS_TYPE = {
+  DRAFT: 0,
+  AUDITING: 1,
+  PUBLISHED: 2,
+  SHELVED: 3,
+  REJECTED: 4,
+}

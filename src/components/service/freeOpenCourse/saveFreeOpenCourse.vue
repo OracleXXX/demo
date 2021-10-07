@@ -265,6 +265,9 @@ export default {
           return this.flipMentors[nickNameWithUid]
         }),
       }
+      if (data.courseTagIds == null) {
+        data.courseTagIds = []
+      }
       if (this.insertData.status === null || this.insertData.status === '草稿中') {
         data.status = 0
       } else if (this.insertData.status === '已发布') {

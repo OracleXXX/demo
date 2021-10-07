@@ -2,10 +2,10 @@ import request from './adminRequest'
 
 export const courseApi = {
   listCourseTag () {
-    return request.get('/courseTags')
+    return request.get('/admin/courseTags')
   },
   getCourseTag (id) {
-    return request.get('/courseTags/' + id)
+    return request.get('/admin/courseTags/' + id)
   },
   saveCourseTag (data) {
     return request.post('/admin/courseTags', data)

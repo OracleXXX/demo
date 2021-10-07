@@ -28,24 +28,29 @@
           </div>
           <div class="flex md4 sm6 xs12">
             <va-input
+              v-model="insertData.organization"
+              label="公司/学校"
+              disabled
+            />
+          </div>
+          <div class="flex md4 sm6 xs12">
+            <va-input
+              v-model="insertData.position"
+              label="职位"
+              disabled
+            />
+          </div>
+          <div class="flex md4 sm6 xs12">
+            <va-input
               v-model="insertData.resumeUrl"
               label="简历地址"
               disabled
             />
           </div>
-          <div class="flex md4 sm6 xs12">
+          <div class="flex md12 sm6 xs12">
             <va-input
-              label="正在申请导师"
-              v-model="insertData.applyToMentor"
-              :options="applyToMentorOptions"
-              disabled
-            />
-          </div>
-          <div class="flex md4 sm6 xs12">
-            <va-input
-              label="是否活跃"
-              v-model="insertData.isActive"
-              :options="isActiveOptions"
+              v-model="insertData.info"
+              label="关于我"
               disabled
             />
           </div>
@@ -70,16 +75,6 @@
               label="用户类型"
               v-model="insertData.userType"
               :options="userTypeOptions"
-            />
-          </div>
-          <div class="flex md4 sm6 xs12">
-            <va-input
-              v-model="insertData.sortNum"
-              label="排序"
-              placeholder="数字越小越靠前"
-              removable
-              type="number"
-              :min="1"
             />
           </div>
         </div>
@@ -110,21 +105,18 @@ export default {
         info: '',
         avatar: '',
         avatarArr: [],
+        position: '',
+        organization: '',
         resumeUrl: '',
         applyToMentor: null,
         userType: null,
         isActive: null,
-        sortNum: null,
         expertFields: [],
       },
       message: ['可以更改'],
-      error: {
-        nickNameErrors: [],
-        sortNumErrors: [],
-      },
       showId: false,
       showUid: false,
-      title: '新增用户',
+      title: '',
       applyToMentorOptions: ['是', '否'],
       userTypeOptions: ['超管', '导师', '嘉宾', '普通用户'],
       isActiveOptions: ['是', '否'],
@@ -176,7 +168,7 @@ export default {
   },
   computed: {
     formReady () {
-      return !this.error.sortNumErrors.length
+      return true
     },
   },
   methods: {
@@ -192,7 +184,6 @@ export default {
         avatar: this.insertData.avatar,
         info: this.insertData.info,
         resumeUrl: this.insertData.resumeUrl,
-        sortNum: this.insertData.sortNum !== null ? this.insertData.sortNum : 1,
       }
       data.applyToMentor = !(this.insertData.applyToMentor === null || this.insertData.applyToMentor === '否')
       data.isActive = !(this.insertData.isActive === null || this.insertData.isActive === '否')
@@ -214,7 +205,7 @@ export default {
       }
       if (this.insertData.uid != null) {
         data.uid = this.insertData.uid
-        userApi.updateUser(data).then(response => {
+        userApi.updateUser(data.uid, data).then(response => {
           if (response.success === true) {
             this.$router.push({ name: 'listUser' })
           }
@@ -227,7 +218,6 @@ export default {
     clickCancel () {
     },
     checkField () {
-      this.error.sortNumErrors = this.insertData.sortNum ? [] : ['sortNum is required']
     },
     uploadImage () {
       if (this.insertData.avatarArr.length === 0) return

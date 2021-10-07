@@ -7,8 +7,8 @@ export const userApi = {
   getUser (uid) {
     return request.get('/admin/users/' + uid)
   },
-  updateUser (data) {
-    return request.put('/admin/users/', data)
+  updateUser (uid, data) {
+    return request.put('/admin/users/' + uid, data)
   },
 }
 export default userApi

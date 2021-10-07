@@ -52,6 +52,18 @@
           <template slot="avatar" slot-scope="props">
             <img :src="props.rowData.avatar" class="data-table-server-pagination---avatar" alt="avatar">
           </template>
+          <!--  排序  -->
+          <template slot="sort" slot-scope="props">
+            <va-input
+              v-model="props.rowData.sortNum"
+              type="number"
+              :min="1"
+              v-bind:style="{marginTop: '1rem', width: '50%'}"
+            >
+              <va-button slot="append" icon="ion-md-checkmark ion" color="info" small @click="updateSortNum(props.rowData)">
+              </va-button>
+            </va-input>
+          </template>
 
           <template slot="isActive" slot-scope="props">
             <va-badge :color=computeIsActiveColor(props.rowData.isActive).color>
@@ -73,6 +85,7 @@
 
 import debounce from 'lodash/debounce'
 import mentorApi from '../../api/mentor'
+import mentorInfoApi from '@/api/mentorInfo'
 import mentorIndustryApi from '@/api/mentorIndustry'
 export default {
   data () {
@@ -97,29 +110,34 @@ export default {
           width: '60px',
         },
         {
+          name: '__slot:sort',
+          title: '排序',
+          width: '15%',
+        },
+        {
           name: 'nickName',
           title: '用户名字',
-          width: '20%',
+          width: '15%',
         },
         {
           name: 'uid',
           title: 'uid',
-          width: '20%',
+          width: '15%',
         },
         {
           name: '__slot:isActive',
           title: '活跃状态',
-          width: '15%',
+          width: '10%',
         },
         {
           name: 'position',
           title: '职位',
-          width: '15%',
+          width: '10%',
         },
         {
-          name: 'sortNum',
-          title: '排序',
-          width: '10%',
+          name: 'createdAt',
+          title: '申请成为导师时间',
+          width: '15%',
         },
         {
           name: '__slot:actions',
@@ -165,6 +183,20 @@ export default {
       if (this.nickName === '') { this.nickName = null }
       this.listMentor()
     }, 400),
+    updateSortNum: function (params) {
+      if (params.sortNum === null) {
+        return
+      }
+      const data = {
+        userUid: params.uid,
+        sortNum: params.sortNum,
+      }
+      mentorInfoApi.updateMentorInfo(params.uid, data).then(response => {
+        if (response.success === true) {
+          this.listMentor()
+        }
+      }).catch(error => alert(error))
+    },
     computedColor: function (isActive) {
       return this.isActive === isActive ? 'info' : 'danger'
     },

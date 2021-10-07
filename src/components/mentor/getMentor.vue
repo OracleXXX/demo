@@ -6,7 +6,7 @@
         <div class="row">
           <div class="flex md4 sm6 xs12">
             <div class="d-flex justify--start">
-              <va-button small >查看导师提供咨询</va-button>
+              <va-button small  @click="$router.push({ name: 'listConsulting', params: {mentorUid: $route.params.uid}})">查看导师提供咨询</va-button>
             </div>
           </div>
           <div class="flex md4 sm6 xs12">
@@ -23,14 +23,7 @@
         <div class="row">
           <div class='flex md4 sm6 xs12'>
             <va-input
-              v-model='insertData.id'
-              label='id'
-              disabled
-            />
-          </div>
-          <div class='flex md4 sm6 xs12'>
-            <va-input
-              v-model='insertData.userUid'
+              v-model='insertData.uid'
               label='用户uid'
               disabled
             />
@@ -39,28 +32,62 @@
             <va-input
               v-model="insertData.nickName"
               label="姓名"
-              disabled
             />
           </div>
           <div class="flex md4 sm6 xs12">
+            <va-select
+              label="是否活跃"
+              v-model="insertData.isActive"
+              :options="isActiveOptions"
+            />
+          </div>
+          <div class="flex md12 sm6 xs12">
             <va-input
-              v-model="insertData.resumeUrl"
-              label="简历地址"
-              disabled
+              v-model="insertData.info"
+              label="关于我"
             />
           </div>
-          <div class="flex md4 sm6 xs12">
+          <div class='flex md12 sm6 xs12' v-show="insertData.avatar.length!==0">
+            <va-card
+              overlay
+              :image='insertData.avatar'
+              class="va-card-image"
+              title="头像"
+            >
+            </va-card>
+          </div>
+          <div class='flex md12 sm6 xs12'>
+            <va-card title='配图'>
+              <va-file-upload
+                type='single'
+                v-model='insertData.avatarArr'
+                @input="uploadAvatar"
+              />
+            </va-card>
+          </div>
+          <div class="flex md3 sm6 xs12">
+            <va-input
+              v-model="insertData.mentorResumeUrl"
+              label="简历地址"
+            />
+          </div>
+          <div class="flex md3 sm6 xs12">
             <va-input
               label="社交帐户链接"
               v-model="insertData.socialMediaLink"
-              disabled
             />
           </div>
-          <div class="flex md4 sm6 xs12">
+
+          <div class="flex md3 sm6 xs12">
+            <va-input
+              v-model="insertData.createdAt"
+              label="申请成为导师时间"
+            />
+          </div>
+          <div class="flex md3 sm6 xs12">
             <va-input
               label="职位"
               v-model="insertData.position"
-              disabled
             />
           </div>
           <div class="flex md6 sm6 xs12">
@@ -79,15 +106,7 @@
               :options="computedMentorIndustries"
             />
           </div>
-          <div class='flex md12 sm6 xs12' v-show="insertData.avatar.length!==0">
-            <va-card
-              overlay
-              :image='insertData.avatar'
-              class="va-card-image"
-              title="头像"
-            >
-            </va-card>
-          </div>
+
         </div>
 
         <div class="row justify--center">
@@ -102,14 +121,14 @@
             </va-button>
           </div>
         </div>
-        <va-modal
+        <!--        <va-modal
           v-model="downgradeModal"
           title="升级成为导师"
           okText="提交"
           position="center"
           message="请再次确认是否要升级？"
           @ok="confirmDowngradeToCommonUser"
-        />
+        />-->
       </va-card>
     </div>
   </div>
@@ -118,25 +137,28 @@
 <script>
 
 import 'vue-trix'
-import mentorInfoApi from '../../api/mentorInfo'
 import { copyObject } from '@/utils/common'
 import mentorExpertFieldApi from '@/api/mentorExpertField'
 import mentorIndustryApi from '@/api/mentorIndustry'
-import userApi from '@/api/user'
+import mentorApi from '@/api/mentor'
+import uploadApi from '@/api/upload'
 export default {
   data () {
     return {
       insertData: {
-        id: null,
-        userUid: '',
+        uid: '',
         nickName: '',
         avatar: '',
-        resumeUrl: '',
+        avatarArr: [],
+        info: '',
+        createdAt: '',
+        mentorResumeUrl: '',
         position: '',
         socialMediaLink: '',
+        isActive: null,
+        sortNum: null,
         mentorExpertFieldIds: [],
         mentorIndustryIds: [],
-        isActive: null,
       },
       downgradeModal: false,
       status: null,
@@ -149,10 +171,9 @@ export default {
     }
   },
   created () {
-    this.getMentorInfo()
+    this.getMentor()
     this.listMentorExpertField()
     this.listMentorIndustry()
-    this.getUser()
   },
   computed: {
     computedMentorExpertFields () {
@@ -181,32 +202,17 @@ export default {
     },
   },
   methods: {
-    getUser () {
-      const params = this.$route.params
-      if (params.uid != null) {
-        // 通过id获取详情
-        userApi.getUser(params.uid).then(response => {
-          // eslint-disable-next-line no-prototype-builtins
-          if (response.user.hasOwnProperty('isActive')) {
-            this.insertData.isActive = response.user.isActive ? '是' : '否'
-          }
-        }).catch(error => {
-          this.showToast(error.msg, {
-            duration: 1000,
-            icon: 'fa-warning',
-            position: 'top-center',
-            fullWidth: false,
-          })
-        })
-      }
-    },
-    getMentorInfo () {
+    getMentor () {
       const params = this.$route.params
       if (params.uid != null) {
         this.title = '查看导师： ' + this.insertData.nickName
         // 通过id获取详情
-        mentorInfoApi.getMentorInfo(params.uid).then(response => {
-          copyObject(response.mentorInfo, this.insertData)
+        mentorApi.getMentor(params.uid).then(response => {
+          copyObject(response.mentor, this.insertData)
+          // eslint-disable-next-line no-prototype-builtins
+          if (response.mentor.hasOwnProperty('isActive')) {
+            this.insertData.isActive = response.mentor.isActive ? '是' : '否'
+          }
           // eslint-disable-next-line no-prototype-builtins
           if (response.hasOwnProperty('mentorExpertFields') && response.mentorExpertFields.length !== 0) {
             const that = this
@@ -247,22 +253,30 @@ export default {
         console.log(error)
       })
     },
-    confirmDowngradeToCommonUser () {
-      // this.status = 1
-      // this.clickSubmit()
-      // this.$router.push({ name: 'listMentorInfo' })
-    },
     resetStatus () {
       this.status = null
     },
     clickSubmit () {
       this.checkField()
-
+      if (this.insertData.avatar.length === 0) {
+        this.showToast('头像未上传，请请检查后重试！', {
+          duration: 1000,
+          icon: 'fa-warning',
+          position: 'top-center',
+          fullWidth: false,
+        })
+        return
+      }
       this.changeButtonStatus(false)
       const data = {
-        resumeUrl: this.insertData.resumeUrl,
+        nickName: this.insertData.nickName,
+        avatar: this.insertData.avatar,
+        sortNum: this.insertData.sortNum,
+        info: this.insertData.info,
+        mentorResumeUrl: this.insertData.mentorResumeUrl,
         socialMediaLink: this.insertData.socialMediaLink,
         position: this.insertData.position,
+        isActive: this.insertData.isActive === '是',
         mentorExpertFieldIds: this.insertData.mentorExpertFieldIds.map(name => {
           return this.flipMentorExpertFields[name]
         }),
@@ -273,11 +287,11 @@ export default {
       if (this.status != null) {
         data.status = this.status
       }
-      if (this.insertData.userUid != null) {
-        data.userUid = this.insertData.userUid
-        mentorInfoApi.updateMentorInfo(data.userUid, data).then(response => {
+      if (this.insertData.uid != null) {
+        data.userUid = this.insertData.uid
+        mentorApi.updateMentor(data.userUid, data).then(response => {
           if (response.success === true) {
-            this.getMentorInfo()
+            this.getMentor()
             this.changeButtonStatus(true)
           }
         }).catch(error => {
@@ -290,6 +304,15 @@ export default {
     clickCancel () {
     },
     checkField () {
+    },
+    uploadAvatar () {
+      if (this.insertData.avatarArr.length === 0) return
+      const formData = new FormData()
+      formData.append('type', 'image')
+      formData.append('file', this.insertData.avatarArr[0])
+      uploadApi.uploadImage(formData).then(response => {
+        this.insertData.avatar = response.url
+      })
     },
     changeButtonStatus (status) {
       this.submitButtonStatus = status

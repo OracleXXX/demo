@@ -218,8 +218,18 @@ export default new Router({
               component: () => import('../components/service/consulting/listConsulting'),
             },
             {
+              name: 'listConsulting',
+              path: 'listConsulting/:mentorUid',
+              component: () => import('../components/service/consulting/listConsulting'),
+            },
+            {
+              name: 'saveConsulting',
+              path: 'saveConsulting',
+              component: () => import('../components/service/consulting/saveConsulting'),
+            },
+            {
               name: 'updateConsulting',
-              path: 'updateConsulting',
+              path: 'updateConsulting/:uid',
               component: () => import('../components/service/consulting/saveConsulting'),
             },
           ],
@@ -288,6 +298,23 @@ export default new Router({
               name: 'updateMentorIndustry',
               path: 'updateMentorIndustry/:id',
               component: () => import('../components/mentor/saveMentorIndustry'),
+            },
+          ],
+        },
+        {
+          name: 'comments',
+          path: 'comments',
+          component: EmptyParentComponent,
+          children: [
+            {
+              name: 'listComment',
+              path: 'listComment',
+              component: () => import('../components/comments/listComment'),
+            },
+            {
+              name: 'getComment',
+              path: 'getComment',
+              component: () => import('../components/comments/getComment'),
             },
           ],
         },

@@ -2,16 +2,16 @@ import request from './adminRequest'
 
 export const mentorApi = {
   listMentor (params) {
-    return request.get('/mentors', { params: params })
+    return request.get('/admin/mentors', { params: params })
   },
   getMentor (uid) {
-    return request.get('/mentors/' + uid)
+    return request.get('/admin/mentors/' + uid)
   },
-  updateMentor (data) {
-    return request.put('/mentors/', data)
+  updateMentor (uid, data) {
+    return request.put('/admin/mentors/' + uid, data)
   },
   listOfferedCourse (params) {
-    return request.get('/mentors/courses/', { params: params })
+    return request.get('/admin/mentors/courses/', { params: params })
   },
 }
 export default mentorApi
